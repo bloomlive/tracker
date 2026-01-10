@@ -123,4 +123,8 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'your_name' => env('YOUR_NAME', 'Your Name'),
+    'partner_name' => env('PARTNER_NAME', 'Partner Name'),
+    'since_apart' => env('DATETIME_SINCE_APART'),
+    'since_apart_timezone' => env('DATETIME_SINCE_APART_TIMEZONE', 'Europe/Tallinn'),
 ];

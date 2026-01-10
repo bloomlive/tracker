@@ -9,16 +9,19 @@ class HomeAssistantService
     protected string $baseUrl;
     protected string $token;
 
+    protected string $deviceName;
+
     public function __construct()
     {
         $this->baseUrl = config('services.homeassistant.url');
         $this->token = config('services.homeassistant.token');
+        $this->deviceName = config('services.homeassistant.device_name');
     }
 
-    public function getDeviceLocation(string $entityId = 'device_tracker.daniels_iphone_work')
+    public function getDeviceLocation(): ?array
     {
         $response = Http::withToken($this->token)
-            ->get("{$this->baseUrl}/api/states/{$entityId}");
+            ->get("{$this->baseUrl}/api/states/{$this->deviceName}");
 
         if ($response->successful()) {
             $data = $response->json();

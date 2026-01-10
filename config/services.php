@@ -38,6 +38,7 @@ return [
     'homeassistant' => [
         'url' => env('HOMEASSISTANT_URL', 'http://homeassistant.local:8123'),
         'token' => env('HOMEASSISTANT_TOKEN'),
+        'deviceName' => env('HOMEASSISTANT_DEVICE_NAME'),
     ],
 
 ];

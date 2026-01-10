@@ -39,8 +39,8 @@ class LocationMap extends Component
 
     public function calculateTimeSinceBreakup(): void
     {
-        $breakupDate = Carbon::create(2026, 1, 5, 10, 10, 0)
-            ->shiftTimezone('Europe/Tallinn');
+        $breakupDate = Carbon::parse(config('app.since_apart'))
+            ->shiftTimezone(config('app.since_apart_timezone'));
         $now = Carbon::now();
 
         $diff = $now->diff($breakupDate);

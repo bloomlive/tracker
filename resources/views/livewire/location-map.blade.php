@@ -4,7 +4,7 @@
     <div class="bg-white shadow-lg">
         <div class="container mx-auto px-4 py-4 max-w-4xl">
             <h1 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 mb-3">
-                Where is Daniel?
+                Where is {{config('app.your_name')}}?
             </h1>
 
             <div class="space-y-2 text-gray-700 text-sm md:text-base">
@@ -13,7 +13,7 @@
                 </p>
                 <div class="bg-gradient-to-r from-purple-50 to-pink-50 border-l-4 border-purple-500 p-3 rounded-r">
                     <p class="italic text-sm md:text-base">
-                        For <span class="font-semibold text-pink-600">Kadri</span>, the love of my life.
+                        For <span class="font-semibold text-pink-600">{{ config('app.partner_name') }}</span>, the love of my life.
                         We've been apart for <span class="font-mono font-semibold text-purple-700 block sm:inline mt-1 sm:mt-0">{{ $timeSinceBreakup }}</span>.
                     </p>
                 </div>
