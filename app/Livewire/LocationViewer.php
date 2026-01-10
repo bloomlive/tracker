@@ -45,7 +45,11 @@ class LocationViewer extends Component
             return '';
         }
 
-        return $this->currentLocation->recorded_at->format('F j, Y \a\t g:i A');
+        return $this
+            ->currentLocation
+            ->recorded_at
+            ->setTimeZone(config('app.since_apart_timezone'))
+            ->format('F j, Y \a\t g:i A');
     }
 
     public function next()
@@ -66,7 +70,7 @@ class LocationViewer extends Component
 
     public function jumpTo($index)
     {
-        $index = (int) $index;
+        $index = (int)$index;
         if ($index >= 0 && $index < $this->locations->count()) {
             $this->currentIndex = $index;
             $this->updateMap();
@@ -77,10 +81,11 @@ class LocationViewer extends Component
     {
         $location = $this->currentLocation;
         if ($location) {
-            $this->dispatch('locationUpdated',
-                latitude: (float) $location->latitude,
-                longitude: (float) $location->longitude,
-                accuracy: (float) $location->accuracy,
+            $this->dispatch(
+                'locationUpdated',
+                latitude: (float)$location->latitude,
+                longitude: (float)$location->longitude,
+                accuracy: (float)$location->accuracy,
             );
         }
     }
