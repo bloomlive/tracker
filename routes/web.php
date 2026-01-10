@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\LocationMap;
+use App\Livewire\LocationViewer;
 use App\Models\Location;
 use Illuminate\Support\Facades\Route;
 
@@ -9,6 +10,7 @@ Route::get('/', function () {
 });
 
 Route::get('/', LocationMap::class)->name('home');
+Route::get('/history', LocationViewer::class)->name('history');
 
 Route::post('/webhook/location', function (Request $request) {
     Location::create([
