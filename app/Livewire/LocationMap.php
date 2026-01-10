@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Location;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Carbon\Carbon;
 
@@ -14,13 +15,13 @@ class LocationMap extends Component
     public string $updatedAt = '';
     public string $timeSinceBreakup = '';
 
-    public function mount()
+    public function mount(): void
     {
         $this->refreshLocation();
     }
 
     #[On('refresh-location')]
-    public function refreshLocation()
+    public function refreshLocation(): void
     {
         $location = Location::query()->latest()->first();
 
@@ -36,12 +37,13 @@ class LocationMap extends Component
         $this->calculateTimeSinceBreakup();
     }
 
-    public function calculateTimeSinceBreakup()
+    public function calculateTimeSinceBreakup(): void
     {
-        $breakupDate = Carbon::create(2026, 1, 5, 10, 10, 0);
+        $breakupDate = Carbon::create(2026, 1, 5, 10, 10, 0)
+            ->shiftTimezone('Europe/Tallinn');
         $now = Carbon::now();
 
-        $diff = $breakupDate->diff($now);
+        $diff = $now->diff($breakupDate);
 
         $this->timeSinceBreakup = sprintf(
             '%d days, %d hours, %d minutes',
