@@ -15,7 +15,7 @@ class HomeAssistantService
     {
         $this->baseUrl = config('services.homeassistant.url');
         $this->token = config('services.homeassistant.token');
-        $this->deviceName = config('services.homeassistant.device_name');
+        $this->deviceName = config('services.homeassistant.deviceName');
     }
 
     public function getDeviceLocation(): ?array
