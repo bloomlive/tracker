@@ -15,7 +15,7 @@ class HomeAssistantService
         $this->token = config('services.homeassistant.token');
     }
 
-    public function getDeviceLocation(string $entityId = 'device_tracker.daniels_iphone_work_2')
+    public function getDeviceLocation(string $entityId = 'device_tracker.daniels_iphone_work')
     {
         $response = Http::withToken($this->token)
             ->get("{$this->baseUrl}/api/states/{$entityId}");
